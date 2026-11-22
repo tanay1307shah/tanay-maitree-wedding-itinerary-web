@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanay &amp; Maitree — Wedding Itinerary (Postcards)</title>
+<meta name="description" content="The wedding itinerary for Tanay and Maitree, 27–28 January 2027, Vadodara.">
+<meta name="theme-color" content="#70060f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Imperial+Script&family=Kaushan+Script&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#70060f;
+  --maroon-soft:#964b50;
+  --blush:#fbede3;
+  --linen:#e9dbd6;
+  --ink:#3d1418;
+  --gold:#b48a3c;
+  --script:"Imperial Script", "Snell Roundhand", cursive;
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --deva:"Rozha One", "Noto Serif Devanagari", serif;
+  --r:7px; /* perforation radius */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--ink);font-family:var(--serif);font-weight:500;
+  font-size:1.125rem;line-height:1.55;
+  background-color:var(--blush);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%2370060f' fill-opacity='.13'%3E%3Cpath d='M22 12l5 5-5 5-5-5z'/%3E%3Cpath d='M22 25l2.5 2.5L22 30l-2.5-2.5z'/%3E%3Cpath d='M0 4h1.4v5H0zM0 35h1.4v5H0z' fill-opacity='.6'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:3px;border-radius:4px}
+
+/* ---------- Stamp (the signature element from the invite) ---------- */
+.stamp-wrap{filter:drop-shadow(0 10px 18px rgba(80,10,20,.16)) drop-shadow(0 2px 3px rgba(80,10,20,.12))}
+.stamp{
+  position:relative;background:var(--c,var(--maroon));
+  padding:calc(var(--r)*2.4);
+  -webkit-mask:
+    radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+          mask:
+    radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r)) / calc(3*var(--r)) calc(3*var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+}
+.paper{
+  position:relative;overflow:hidden;
+  background-color:var(--p,var(--linen));
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);
+}
+
+/* ---------- Hero ---------- */
+.hero{max-width:560px;margin:28px auto 0;padding:0 16px}
+.hero .paper{text-align:center;padding:26px 22px 0;color:var(--maroon)}
+.invocation{font-family:var(--deva);font-size:.78rem;letter-spacing:.02em;opacity:.75;margin:0}
+.hero .flower1{position:absolute;left:-26px;top:40px;width:120px;transform:rotate(-8deg);pointer-events:none}
+.hero .flower2{position:absolute;right:-18px;top:150px;width:82px;transform:rotate(14deg);pointer-events:none}
+.monogram{width:150px;margin:20px auto 12px}
+.hashtag{font-family:"Kaushan Script","Bradley Hand",cursive;font-size:1.85rem;line-height:1.2;margin:4px 0 0;letter-spacing:.01em}
+.names{font-family:var(--serif);font-weight:600;font-size:1.35rem;margin:14px 0 0;color:var(--ink)}
+.names .amp{font-family:var(--script);font-size:1.7rem;color:var(--gold);padding:0 .15em}
+.when{margin:2px 0 0;font-size:1.15rem;font-weight:600}
+.countdown{margin:22px auto 0;display:flex;justify-content:center;gap:10px}
+.countdown div{min-width:64px;padding:8px 4px 6px;border:1px solid rgba(112,6,15,.25);background:rgba(255,255,255,.28)}
+.countdown b{display:block;font-size:1.7rem;font-weight:600;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.countdown span{font-size:.85rem;opacity:.8}
+.countdown-label{font-style:italic;margin:8px 0 0;font-size:1rem;opacity:.85}
+.palace{width:calc(100% + 44px);max-width:none;margin:16px -22px 0}
+
+/* ---------- Day navigation ---------- */
+.daynav{position:sticky;top:0;z-index:20;padding:10px 12px;
+  background:linear-gradient(var(--blush) 70%,rgba(251,237,227,0));}
+.daynav ul{list-style:none;margin:0 auto;padding:0;display:flex;gap:8px;justify-content:center;max-width:560px}
+.daynav a{display:block;text-decoration:none;text-align:center;padding:6px 14px 5px;border:1px solid rgba(112,6,15,.35);
+  border-radius:999px;font-weight:600;font-size:1rem;color:var(--maroon);background:rgba(255,255,255,.55);white-space:nowrap;
+  transition:background .2s,color .2s}
+.daynav a small{font-weight:500;font-style:italic;font-size:.85rem;margin-left:4px;opacity:.8}
+.daynav a[aria-current="true"]{background:var(--maroon);color:#fff3ea;border-color:var(--maroon)}
+
+/* ---------- Days & postcards ---------- */
+main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
+.day{position:relative;padding-top:36px}
+.day-head{text-align:center;margin:0 0 26px;color:var(--maroon)}
+.day-head .num{display:block;font-family:var(--script);font-size:4.4rem;line-height:.9}
+.day-head .wd{display:block;font-weight:600;font-size:1.2rem}
+.day-head .place{display:block;font-style:italic;font-size:1rem;opacity:.8}
+
+.event{position:relative;margin:0 0 34px;transform:rotate(var(--tilt,0deg));transition:transform .35s ease}
+.event:nth-child(odd){--tilt:-.5deg}
+.event:nth-child(even){--tilt:.45deg}
+.event:last-child{margin-bottom:0}
+.postcard{
+  position:relative;display:grid;grid-template-columns:1fr 250px;grid-template-areas:"msg post" "msg addr";
+  padding:22px 24px 20px;border-radius:3px;color:var(--ink);
+  background-color:var(--p);overflow:hidden;
+  background-image:
+    radial-gradient(120% 90% at 0% 0%,rgba(255,255,255,.55),transparent 60%),
+    repeating-linear-gradient(0deg,rgba(112,6,15,.018) 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(90deg,rgba(112,6,15,.018) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 0 0 7px var(--c),0 14px 26px -10px rgba(80,10,20,.3),0 3px 6px rgba(80,10,20,.1);
+  padding:28px 30px 24px;
+}
+.postcard::before{content:"";position:absolute;inset:13px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);pointer-events:none;border-radius:1px;z-index:3}
+.watermark{position:absolute;left:0;top:-22px;font-family:var(--deva);font-size:3.6rem;line-height:1.3;color:var(--c);opacity:.13;pointer-events:none;white-space:nowrap;z-index:0}
+.decor{position:absolute;pointer-events:none;z-index:0;opacity:.9}
+.msg,.post,.addr{position:relative;z-index:1}
+.msg{grid-area:msg;padding-right:26px;border-right:1px solid color-mix(in srgb,var(--c) 40%,transparent);min-width:0}
+.post{grid-area:post;position:relative;display:flex;justify-content:flex-end;align-items:flex-start;padding-left:20px;min-height:178px}
+.addr{grid-area:addr;padding:6px 0 0 20px}
+
+.title{margin:30px 0 0;font-family:var(--script);font-weight:400;font-size:2.6rem;line-height:1.05;color:var(--c)}
+.time{margin:10px 0 0;font-weight:600;font-size:1.2rem;font-variant-numeric:lining-nums}
+.time .after{font-weight:500;font-style:italic}
+.status{display:none;margin-top:10px;font-size:.92rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;background:var(--c)}
+.status.on{display:inline-block}
+.status.now{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.msg .schedule{margin:12px 0 0}
+.msg .address{display:flex;gap:6px;align-items:flex-start;margin:12px 0 14px;font-size:1rem;font-style:italic}
+.msg .address svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--c)}
+.event.flash .postcard{animation:flash 1.2s ease}
+@keyframes flash{0%,100%{transform:none}30%{transform:scale(1.015)}}
+.event.past{opacity:.62}
+.event.past .ministamp img{filter:grayscale(.6)}
+
+/* the motif, as a postage stamp stuck on the card */
+.ministamp{--r:4px;position:relative;z-index:1;width:128px;transform:rotate(3.5deg);flex:none;margin:-4px -2px 0 0}
+.ministamp .stamp{background:var(--c)}
+.ministamp .paper{background-color:#faf4ee;padding:8px 6px 4px;text-align:center}
+.ministamp img{height:84px;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.ministamp .sname{display:block;font-family:var(--deva);font-size:.95rem;line-height:1.5;color:var(--c);margin-top:2px;white-space:nowrap}
+.seal{position:absolute;left:14px;top:46px;width:116px;aspect-ratio:242/245;background:var(--c);opacity:.8;mix-blend-mode:multiply;pointer-events:none;transform:rotate(-12deg);z-index:3;
+  -webkit-mask:url(assets/seal.webp) center/contain no-repeat;mask:url(assets/seal.webp) center/contain no-repeat}
+
+.addr .note{margin:0;font-family:"Kaushan Script","Bradley Hand",cursive;font-size:1.12rem;line-height:2.1rem;color:var(--c);
+  background-image:linear-gradient(transparent calc(2.1rem - 1px),color-mix(in srgb,var(--c) 40%,transparent) calc(2.1rem - 1px));
+  background-size:100% 2.1rem;padding-bottom:1px}
+.tagline{margin:0 0 12px;font-style:italic;font-size:1.12rem}
+.schedule{list-style:none;margin:0 0 14px;padding:0}
+.schedule li{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:5px 0;border-bottom:1px dotted color-mix(in srgb,var(--c) 40%,transparent)}
+.schedule li:last-child{border-bottom:0}
+.schedule time{font-weight:700;font-variant-numeric:lining-nums tabular-nums;color:var(--c)}
+.address{margin:0 0 14px;font-size:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;
+  border:1px solid var(--c);color:var(--c);background:rgba(255,255,255,.4);cursor:pointer;font-family:inherit}
+.btn.solid{background:var(--c);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.btn:hover{filter:brightness(1.08)}
+
+
+/* ---------- RSVP postcard ---------- */
+.rsvp-wrap{max-width:820px;margin:0 auto;padding:40px 16px 10px}
+.rsvp-card .title{margin-top:30px}
+.rsvp-card .postcard{overflow:visible}
+.rsvp-card .msg{z-index:4}
+.rsvp-intro{margin:8px 0 16px;font-size:1.08rem}
+.rsvp-form label{display:block;font-weight:700;font-size:1rem;color:var(--c);margin:14px 0 6px}
+.rsvp-form input,.rsvp-form select{width:100%;font:inherit;font-size:1.06rem;color:var(--ink);padding:10px 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:rgba(255,255,255,.65)}
+.rsvp-form input:focus,.rsvp-form select:focus{outline:2px solid var(--c);outline-offset:1px}
+.rsvp-form input:disabled{opacity:.6}
+.combo{position:relative}
+.combo ul{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;list-style:none;margin:0;padding:4px;max-height:260px;overflow:auto;
+  background:#fffaf6;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:10px;box-shadow:0 12px 24px -8px rgba(60,10,15,.3)}
+.combo li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:1.04rem}
+.combo li[aria-selected="true"],.combo li:hover{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.combo li.empty{cursor:default;font-style:italic;opacity:.8;background:none}
+.invited{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 9%,transparent);font-size:1.02rem}
+.invited b{color:var(--c)}
+.prev{margin:10px 0 0;font-style:italic;font-size:1rem}
+.rsvp-form .btn{margin-top:18px;font-size:1.05rem;padding:10px 20px}
+.rsvp-form .btn:disabled{opacity:.6;cursor:default}
+.rsvp-status{margin:12px 0 0;font-weight:600;min-height:1.2em}
+.rsvp-status.ok{color:#3f6b2e}
+.rsvp-status.err{color:#a01818}
+.rsvp-card .ministamp img{height:auto;width:100%;margin:10px 0 6px}
+
+/* ---------- Venues & contact ---------- */
+.section{max-width:760px;margin:0 auto;padding:30px 16px}
+.section h2{font-family:var(--script);font-weight:400;font-size:3rem;line-height:1;color:var(--maroon);text-align:center;margin:0 0 6px}
+.section .lede{text-align:center;font-style:italic;margin:0 0 22px;opacity:.85}
+.venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.venue-card{--r:5px}
+.venue-card .paper{padding:16px 16px 14px;height:100%;display:flex;flex-direction:column}
+.venue-card h3{margin:0;font-size:1.2rem;font-weight:700;color:var(--c);line-height:1.25}
+.venue-card .city{margin:0 0 8px;font-style:italic}
+.venue-card ul{list-style:none;padding:0;margin:0 0 12px;flex:1}
+.venue-card li{font-size:1rem}
+.venue-card li a{text-decoration-color:color-mix(in srgb,var(--c) 40%,transparent);text-underline-offset:3px}
+.venue-card li span{font-variant-numeric:lining-nums;opacity:.8}
+
+.contact .paper{text-align:center;padding:26px 20px 24px;color:var(--maroon)}
+.contact .who{font-family:var(--script);font-size:2.3rem;line-height:1;margin:4px 0 12px}
+.contact .phones{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.phone-row .num{font-weight:700;font-size:1.2rem;font-variant-numeric:lining-nums;min-width:150px}
+.phones{gap:16px!important}
+@media (max-width:620px){
+  .postcard{grid-template-columns:1fr;grid-template-areas:"post" "msg" "addr";padding:18px 18px 16px}
+  .msg{padding-right:0;border-right:0}
+  .post{padding-left:0;min-height:0;margin-bottom:-8px}
+  .seal{left:auto;right:84px;top:14px;width:100px;transform:rotate(-14deg)}
+  .decor:not(.top){left:-26px!important;top:-22px;bottom:auto!important;width:auto!important;max-width:100px;max-height:96px;opacity:.9;transform:rotate(160deg)!important}
+  .decor.top{width:80%!important}
+  .watermark{font-size:2.9rem;left:0;top:-6px}
+  .post{min-height:128px!important}
+  .postcard{padding:24px 22px 20px}
+  .ministamp{width:112px}
+  .ministamp img{height:72px}
+  .addr{padding:14px 0 0;margin-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+  .title{font-size:2.3rem;margin-top:40px}
+  .addr{padding-top:10px!important}
+}
+@media (max-width:520px){
+  body{font-size:1.06rem}
+  .daynav a{padding:6px 11px 5px;font-size:.95rem}
+  .daynav a small{display:none}
+  .hero .flower1{width:92px;left:-28px}
+  .hero .flower2{width:64px}
+  .countdown div{min-width:56px}
+  .phone-row .num{width:100%;min-width:0}.phone-row .btn{padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .toast,.event{transition:none}
+  .event.flash .postcard{animation:none}
+  .status.now{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="stamp-wrap"><div class="stamp" style="--c:var(--maroon)"><div class="paper" style="--p:#e5d5d0">
+    <img class="flower1" src="assets/flower1.webp" alt="">
+    <img class="flower2" src="assets/flower2.webp" alt="">
+    <p class="invocation">॥ श्री शंखेश्वर पार्श्वनाथाय नमः ॥</p>
+    <img class="monogram" src="assets/monogram.webp" alt="Tanay and Maitree monogram">
+    <p class="hashtag">#ForeverTaRee</p>
+    <h1 class="names">Tanay <span class="amp">&amp;</span> Maitree</h1>
+    <p class="when">27–28 January 2027, Vadodara</p>
+    <div class="countdown" id="countdown" aria-live="off">
+      <div><b data-u="d">--</b><span>days</span></div>
+      <div><b data-u="h">--</b><span>hours</span></div>
+      <div><b data-u="m">--</b><span>minutes</span></div>
+      <div><b data-u="s">--</b><span>seconds</span></div>
+    </div>
+    <p class="countdown-label" id="countdown-label">until the hastmelap</p>
+    <img class="palace" src="assets/palace.webp" alt="Illustration of Laxmi Vilas Palace, Vadodara">
+  </div></div></div>
+</header>
+
+<nav class="daynav" aria-label="Days">
+  <ul id="daynav"></ul>
+</nav>
+
+<main id="days"></main>
+
+<section class="rsvp-wrap" id="rsvp" aria-labelledby="rsvp-h">
+  <article class="event rsvp-card" style="--c:#70060f;--p:#f1e2d9">
+    <div class="postcard">
+      <div class="msg">
+        <span class="watermark" aria-hidden="true">आमंत्रण</span>
+        <h2 class="title" id="rsvp-h">Will you be there?</h2>
+        <p class="rsvp-intro">Find your name, tell us how many of you are coming, and we'll save your seats.</p>
+        <form class="rsvp-form" id="rsvp-form" novalidate>
+          <label for="rsvp-name">Your name or family name</label>
+          <div class="combo">
+            <input id="rsvp-name" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rsvp-list" autocomplete="off" placeholder="Start typing, e.g. Shah">
+            <ul id="rsvp-list" role="listbox" aria-label="Matching names" hidden></ul>
+          </div>
+          <div id="rsvp-step2" hidden>
+            <p class="invited" id="rsvp-invited"></p>
+            <p class="prev" id="rsvp-prev" hidden></p>
+            <label for="rsvp-count">How many of you are coming?</label>
+            <select id="rsvp-count"></select>
+            <label for="rsvp-phone">Phone number</label>
+            <input id="rsvp-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210">
+            <button class="btn solid" type="submit" id="rsvp-submit">Send RSVP</button>
+          </div>
+          <p class="rsvp-status" id="rsvp-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="post">
+        <span class="seal" aria-hidden="true"></span>
+        <div class="ministamp stamp-wrap"><div class="stamp"><div class="paper">
+          <img src="assets/palace.webp" alt="">
+          <span class="sname" aria-hidden="true">वडोदरा</span>
+        </div></div></div>
+      </div>
+      <div class="addr">
+        <p class="note">Your blessings mean the world to us, and your presence even more. Please reply so we can plan for everyone.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="venues" aria-labelledby="venues-h">
+  <h2 id="venues-h">The venues</h2>
+  <p class="lede">Tap an event to jump to it, or open directions.</p>
+  <div class="venues" id="venue-list"></div>
+</section>
+
+<section class="section contact" aria-labelledby="contact-h">
+  <div class="stamp-wrap"><div class="stamp" style="--c:var(--maroon)"><div class="paper" style="--p:#e5d5d0">
+    <h2 id="contact-h" style="font-size:1.25rem;font-family:var(--serif);font-weight:700;margin:0">RSVP, hospitality and questions</h2>
+    <p class="who">Manasvi</p>
+    <div class="phones" id="phones"></div>
+  </div></div></div>
+</section>
+
+<footer>
+  <img class="petals" src="assets/petals.webp" alt="">
+  <p>We can't wait to celebrate with you.</p>
+  <img class="heart" src="assets/heart.webp" alt="">
+  <p style="margin-top:14px"><button class="btn" id="share" style="--c:var(--maroon)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+    Copy link to this itinerary</button></p>
+</footer>
+
+<button class="upnext" id="upnext" hidden></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   EDIT EVENTS HERE. Times are India time (IST). "end" is an estimate used
+   for "Happening now" and calendar entries.
+   ===================================================================== */
+const VENUES = {
+  fern:    { name:"The Fern Vadodara – Series by Marriott", city:"Akota, Vadodara", address:"The Fern Vadodara – Series by Marriott, Akota, Vadodara", map:"https://maps.app.goo.gl/QjpmednzKUHwz8EA9", c:"#70060f", p:"#ecd2c4" },
+  palm:    { name:"The Palm", city:"Sevasi, Vadodara", address:"The Palm, Sevasi, Vadodara", map:"https://maps.app.goo.gl/myCnQX3McQPnLUq5A", c:"#b7410e", p:"#efe3d3" },
+  gulmohar:{ name:"Gulmohar Garden & Banquet", city:"Sevasi, Vadodara", address:"Gulmohar Garden & Banquet, Sevasi, Vadodara", map:"https://maps.app.goo.gl/eRVtQDz1sZpDKsJT8", c:"#666b4b", p:"#dddccf" },
+};
+
+const DAYS = [
+  { id:"jan-27", date:"2027-01-27", num:"27", weekday:"Wednesday, January", place:"Vadodara", short:"27 Jan", tag:"Haldi & Sangeet" },
+  { id:"jan-28", date:"2027-01-28", num:"28", weekday:"Thursday, January", place:"Vadodara", short:"28 Jan", tag:"Wedding" },
+];
+
+const EVENTS = [
+  { id:"mandap-muhurat", day:"jan-27", rite:"Mandap Muhurat", title:"Mandap Muhurat",
+    deva:"मंडप मुहूर्त", art:"kalash", aw:92, c:"#652d3d", p:"#e8d8d0",
+    start:"07:00", end:"09:00", venue:"fern",
+    tagline:"A little puja, a lot of blessings, and the countdown to forever officially begins!",
+    schedule:[["7:00 AM","Mandap Muhurat puja and prayers"]] },
+
+  { id:"haldi", day:"jan-27", rite:"Haldi", title:"The Sunshine Hour",
+    deva:"पीठी", art:"umbrella", aw:116, c:"#b7410e", p:"#efe3d3",
+    start:"10:00", end:"14:00", after:"followed by lunch", venue:"palm",
+    tagline:"A splash of haldi, a riot of colours, and a whole lot of shor-sharaba!",
+    schedule:[["10:00 AM","Haldi"],["","Followed by lunch"]] },
+
+  { id:"sangeet", day:"jan-27", rite:"Sangeet", title:"It's the time to Disco",
+    deva:"संगीत", art:"gramophone", aw:88, c:"#4f7ab4", p:"#d6dee9",
+    start:"19:00", end:"23:30", after:"followed by dinner", venue:"palm",
+    tagline:"A night of glitter, garba, and non-stop drama.",
+    schedule:[["7:00 PM","Sangeet"],["","Followed by dinner"]] },
+
+  { id:"shubh-arambh", day:"jan-28", rite:"Grahshanti & Mameru", title:"Shubh Arambh",
+    deva:"ग्रहशांति", art:"havan", aw:110, c:"#70060f", p:"#ecd2c4",
+    start:"06:00", end:"13:00", after:"lunch at 11:30 AM", venue:"fern",
+    tagline:"Kicking off forever with blessings, traditions and a whole lot of love!",
+    schedule:[["6:00 AM","Grahshanti"],["10:00 AM","Mameru ni Mithas"],["11:30 AM","Lunch"]] },
+
+  { id:"baarat", day:"jan-28", rite:"Baarat", title:"Baarat",
+    deva:"बारात", art:"elephant", aw:92, c:"#8a2c3c", p:"#ead7d3",
+    start:"15:00", end:"18:00", venue:"gulmohar",
+    tagline:"The groom's procession arrives at Gulmohar Garden.",
+    schedule:[["3:00 PM","Baarat"]] },
+
+  { id:"wedding", day:"jan-28", rite:"Hastmelap", title:"Forever TaRee",
+    deva:"लग्न", art:"knot", aw:118, c:"#666b4b", p:"#dddccf",
+    start:"18:00", end:"23:00", after:"dinner at 7:30 PM", venue:"gulmohar",
+    tagline:"Two names, one love, a lifetime of togetherness.",
+    schedule:[["6:00 PM","Hastmelap"],["7:30 PM","Dinner"]] },
+];
+
+const PHONES = ["+91 92748 63610","+91 95867 20020"];
+const COUNTDOWN_TO = "wedding";
+/* ===================================================================== */
+
+const IST = 330; // minutes ahead of UTC
+const toDate = (d,t) => { const [y,mo,da]=d.split("-").map(Number), [h,mi]=t.split(":").map(Number);
+  return new Date(Date.UTC(y,mo-1,da,h,mi) - IST*60000); };
+const fmtTime = t => { let [h,m]=t.split(":").map(Number); const ap=h>=12?"PM":"AM"; h=h%12||12; return `${h}:${String(m).padStart(2,"0")} ${ap}`; };
+const gcal = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+const dayOf = id => DAYS.find(d=>d.id===id);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+EVENTS.forEach(e=>{ const d=dayOf(e.day).date; e.s=toDate(d,e.start); e.e=toDate(d,e.end); e.v=VENUES[e.venue]; });
+
+const icon = {
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></svg>',
+};
+
+/* ---------- Render days ---------- */
+const main = document.getElementById("days");
+const nav = document.getElementById("daynav");
+/* invite illustrations tucked into each postcard */
+const DECOR = {
+  "mandap-muhurat":["flower1","left:-34px;bottom:-30px;width:130px;transform:rotate(28deg)"],
+  "haldi":["leaf","left:-38px;bottom:-70px;width:120px;transform:rotate(-14deg)"],
+  "sangeet":["lights","left:24px;top:-34px;width:58%;opacity:.95"],
+  "shubh-arambh":["bougainvillea","left:-40px;bottom:-46px;width:150px"],
+  "baarat":["flower2","left:-10px;bottom:-60px;width:80px;transform:rotate(-30deg)"],
+  "wedding":["blossom","left:-50px;bottom:-60px;width:200px;transform:rotate(8deg)"],
+};
+DAYS.forEach(day=>{
+  nav.insertAdjacentHTML("beforeend",`<li><a href="#${day.id}">${day.short}<small>${esc(day.tag)}</small></a></li>`);
+  const evs = EVENTS.filter(e=>e.day===day.id);
+  const cards = evs.map(e=>{
+    const cal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.rite+" – Tanay & Maitree")}&dates=${gcal(e.s)}/${gcal(e.e)}&details=${encodeURIComponent(e.tagline)}&location=${encodeURIComponent(e.v.address)}`;
+    const timed = e.schedule.filter(r=>r[0]);
+    const sched = e.schedule.map(([t,l])=>`<li><time>${t||"&nbsp;"}</time><span>${esc(l)}</span></li>`).join("");
+    const short = day.weekday.split(",")[0].slice(0,3)+", "+day.short;
+    return `
+    <article class="event" id="${e.id}" style="--c:${e.c};--p:${e.p}">
+      <div class="postcard">
+        ${DECOR[e.id]?`<img class="decor${DECOR[e.id][0]==="lights"?" top":""}" src="assets/${DECOR[e.id][0]}.webp" alt="" style="${DECOR[e.id][1]}">`:""}
+        <div class="msg">
+          <span class="watermark" aria-hidden="true">${e.deva}</span>
+          <h3 class="title">${esc(e.title)}</h3>
+          <p class="time">${fmtTime(e.start)}${e.after?`, <span class="after">${esc(e.after)}</span>`:""}</p>
+          <span class="status" data-status></span>
+          ${timed.length>1?`<ul class="schedule">${sched}</ul>`:""}
+          <p class="address">${icon.pin}<span>${esc(e.v.address)}</span></p>
+          <div class="actions">
+            <a class="btn solid" href="${e.v.map}" target="_blank" rel="noopener">${icon.pin}Directions</a>
+            <a class="btn" href="${cal}" target="_blank" rel="noopener">${icon.cal}Add to calendar</a>
+          </div>
+        </div>
+        <div class="post">
+          <span class="seal" aria-hidden="true"></span>
+          <div class="ministamp stamp-wrap"><div class="stamp"><div class="paper">
+            <img src="assets/${e.art}.webp" alt="">
+            <span class="sname" aria-hidden="true">${e.deva}</span>
+          </div></div></div>
+        </div>
+        <div class="addr">
+          <p class="note">${esc(e.tagline)}</p>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+  main.insertAdjacentHTML("beforeend",`
+    <section class="day" id="${day.id}" aria-labelledby="${day.id}-h">
+      <h2 class="day-head" id="${day.id}-h"><span class="num">${day.num}</span><span class="wd">${day.weekday} 2027</span><span class="place">${esc(day.place)}</span></h2>
+      ${cards}
+    </section>`);
+});
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Day nav highlight ---------- */
+nav.insertAdjacentHTML("beforeend",`<li><a href="#rsvp">RSVP</a></li>`);
+const links=[...nav.querySelectorAll("a")];
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+en.target.id)); } });
+},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll(".day, #rsvp").forEach(s=>io.observe(s));
+
+/* ---------- Venues ---------- */
+document.getElementById("venue-list").innerHTML = Object.entries(VENUES).map(([k,v])=>{
+  const evs=EVENTS.filter(e=>e.venue===k);
+  return `<div class="venue-card stamp-wrap" style="--c:${v.c};--p:${v.p}"><div class="stamp"><div class="paper">
+    <h3>${esc(v.name)}</h3><p class="city">${esc(v.city)}</p>
+    <ul>${evs.map(e=>`<li><a href="#${e.id}" data-open="${e.id}">${esc(e.rite)}</a> <span>${dayOf(e.day).short}, ${fmtTime(e.start)}</span></li>`).join("")}</ul>
+    <div><a class="btn solid" href="${v.map}" target="_blank" rel="noopener">${icon.pin}Directions</a></div>
+  </div></div></div>`;
+}).join("");
+document.addEventListener("click",ev=>{
+  const a=ev.target.closest("[data-open]"); if(!a) return;
+  ev.preventDefault(); goTo(a.dataset.open);
+});
+function goTo(id){
+  const card=document.getElementById(id); if(!card) return;
+  card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+  card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+}
+
+
+/* ---------- RSVP ---------- */
+/* Paste the Apps Script web app URL between the quotes. */
+const RSVP_URL = "";
+const INVITE_TEXT = {
+  "All events": "You're invited to <b>all the celebrations</b> on 27 and 28 January.",
+  "Wedding only": "You're invited to the <b>Baarat and Hastmelap</b> on Thursday, 28 January.",
+};
+(function(){
+  const form=document.getElementById("rsvp-form"), input=document.getElementById("rsvp-name"), list=document.getElementById("rsvp-list");
+  const step2=document.getElementById("rsvp-step2"), invited=document.getElementById("rsvp-invited"), prev=document.getElementById("rsvp-prev");
+  const countSel=document.getElementById("rsvp-count"), phone=document.getElementById("rsvp-phone"), submit=document.getElementById("rsvp-submit");
+  const status=document.getElementById("rsvp-status");
+  let guests=null, loading=null, chosen=null, matches=[], active=-1;
+  const setStatus=(msg,kind="")=>{ status.textContent=msg; status.className="rsvp-status"+(kind?" "+kind:""); };
+  const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+  const reachErr="We couldn't reach the guest list. Check your connection and try again, or call Manasvi below.";
+
+  if(!RSVP_URL){ input.disabled=true; input.placeholder="RSVPs open soon"; setStatus("RSVPs will open here soon. Until then, please call Manasvi below."); return; }
+
+  function loadList(){
+    if(guests) return Promise.resolve(guests);
+    if(loading) return loading;
+    loading=fetch(RSVP_URL+"?action=list").then(r=>r.json()).then(d=>{
+      if(!d.ok) throw new Error(d.error);
+      guests=d.guests.map(g=>({...g,key:norm(g.name)})); return guests;
+    }).catch(err=>{ loading=null; setStatus(reachErr,"err"); throw err; });
+    return loading;
+  }
+  new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ loadList().catch(()=>{}); o.disconnect(); } },{rootMargin:"400px"}).observe(form);
+
+  function render(){
+    list.innerHTML="";
+    if(!matches.length){
+      list.innerHTML=`<li class="empty" role="option" aria-disabled="true">No match yet. Try another spelling, or call Manasvi below.</li>`;
+    } else {
+      matches.forEach((g,i)=>{ const li=document.createElement("li"); li.id="rsvp-opt-"+i; li.setAttribute("role","option");
+        li.setAttribute("aria-selected",i===active); li.textContent=g.name; li.addEventListener("mousedown",ev=>{ev.preventDefault(); choose(g);}); list.appendChild(li); });
+    }
+    list.hidden=false; input.setAttribute("aria-expanded","true");
+    input.setAttribute("aria-activedescendant", active>=0?"rsvp-opt-"+active:"");
+  }
+  function close(){ list.hidden=true; input.setAttribute("aria-expanded","false"); input.removeAttribute("aria-activedescendant"); active=-1; }
+
+  input.addEventListener("input",async()=>{
+    if(chosen){ chosen=null; step2.hidden=true; }
+    setStatus("");
+    const q=norm(input.value);
+    if(q.length<2){ close(); return; }
+    try{ await loadList(); }catch{ return; }
+    const words=q.split(" ");
+    matches=guests.filter(g=>words.every(w=>g.key.includes(w)))
+      .sort((a,b)=>(b.key.split(" ").some(w=>w.startsWith(words[0]))-a.key.split(" ").some(w=>w.startsWith(words[0]))))
+      .slice(0,8);
+    active=matches.length?0:-1; render();
+  });
+  input.addEventListener("keydown",ev=>{
+    if(list.hidden) return;
+    if(ev.key==="ArrowDown"){ ev.preventDefault(); if(matches.length){ active=(active+1)%matches.length; render(); } }
+    else if(ev.key==="ArrowUp"){ ev.preventDefault(); if(matches.length){ active=(active-1+matches.length)%matches.length; render(); } }
+    else if(ev.key==="Enter"){ ev.preventDefault(); if(matches[active]) choose(matches[active]); }
+    else if(ev.key==="Escape"){ close(); }
+  });
+  input.addEventListener("blur",()=>setTimeout(close,120));
+
+  async function choose(g){
+    input.value=g.name; close(); step2.hidden=true; setStatus("Finding your invitation…");
+    try{
+      const d=await fetch(RSVP_URL+"?action=get&id="+encodeURIComponent(g.id)).then(r=>r.json());
+      if(!d.ok){ setStatus(d.error,"err"); return; }
+      chosen=d;
+      invited.innerHTML=INVITE_TEXT[d.type]||INVITE_TEXT["All events"];
+      countSel.innerHTML="";
+      for(let n=1;n<=d.seats;n++) countSel.add(new Option(n===1?"1 guest":`${n} guests`, n));
+      countSel.add(new Option("Sorry, we can't make it", 0));
+      countSel.value = d.attending!==null && d.attending!==undefined ? d.attending : d.seats;
+      if(d.response){
+        prev.hidden=false;
+        prev.textContent=`You replied${d.respondedOn?" on "+d.respondedOn:""}: ${d.attending>0?`${d.attending} attending`:"not attending"}. You can change it below.`;
+      } else prev.hidden=true;
+      step2.hidden=false; setStatus(""); countSel.focus();
+    }catch{ setStatus(reachErr,"err"); }
+  }
+
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    if(!chosen){ setStatus("Please pick your name from the list first.","err"); input.focus(); return; }
+    const digits=phone.value.replace(/\D/g,"");
+    if(digits.length<10||digits.length>15){ setStatus("Please enter a valid phone number.","err"); phone.focus(); return; }
+    const count=+countSel.value;
+    submit.disabled=true; submit.textContent="Sending…"; setStatus("");
+    try{
+      const d=await fetch(RSVP_URL,{method:"POST",body:JSON.stringify({id:chosen.id,count,phone:phone.value.trim()})}).then(r=>r.json());
+      if(!d.ok){ setStatus(d.error,"err"); return; }
+      chosen.response=count>0?"Attending":"Not attending"; chosen.attending=count;
+      setStatus(count>0
+        ? `Thank you! We've saved ${count} ${count===1?"seat":"seats"} for ${d.name}.${d.updated?" Your reply has been updated.":""}`
+        : `Thank you for letting us know, ${d.name}. You'll be missed!`, "ok");
+    }catch{ setStatus("Your reply wasn't sent. Check your connection and try again.","err"); }
+    finally{ submit.disabled=false; submit.textContent="Send RSVP"; }
+  });
+})();
+
+/* ---------- Contacts ---------- */
+const toast=document.getElementById("toast");
+function say(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(say.t); say.t=setTimeout(()=>toast.classList.remove("show"),2200); }
+async function copy(text,msg){ try{ await navigator.clipboard.writeText(text); say(msg); }catch{ say("Copy didn't work here. Press and hold to copy instead."); } }
+document.getElementById("phones").innerHTML = PHONES.map(p=>{
+  const raw=p.replace(/[^\d+]/g,""), wa=raw.replace("+","");
+  return `<div class="phone-row"><span class="num">${p}</span>
+    <a class="btn solid" style="--c:var(--maroon)" href="tel:${raw}">${icon.phone}Call</a>
+    <a class="btn" style="--c:var(--maroon)" href="https://wa.me/${wa}" target="_blank" rel="noopener">${icon.chat}WhatsApp</a>
+    <button class="btn" style="--c:var(--maroon)" data-copy="${p}">${icon.copy}Copy</button></div>`;
+}).join("");
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-copy]"); if(b) copy(b.dataset.copy,"Number copied");
+});
+document.getElementById("share").addEventListener("click",()=>copy(location.href.split("#")[0],"Link copied"));
+
+/* ---------- Live status, countdown, up next ---------- */
+const upnext=document.getElementById("upnext");
+const relTime = ms => {
+  const m=Math.round(ms/60000), h=Math.floor(m/60), d=Math.floor(h/24);
+  if(d>=2) return `in ${d} days`; if(d===1) return `in 1 day`; if(h>=1) return `in ${h}h ${m%60}m`; return `in ${Math.max(1,m)} min`;
+};
+function tick(){
+  const now=new Date();
+  // countdown
+  const target=EVENTS.find(e=>e.id===COUNTDOWN_TO).s;
+  let diff=target-now;
+  const cd=document.getElementById("countdown");
+  if(diff>0){
+    const s=Math.floor(diff/1000);
+    const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+    for(const k in v) cd.querySelector(`[data-u="${k}"]`).textContent=String(v[k]).padStart(k==="d"?1:2,"0");
+  } else {
+    cd.hidden=true;
+    document.getElementById("countdown-label").textContent="Married! Thank you for celebrating with us.";
+  }
+  // statuses
+  let current=null,next=null;
+  EVENTS.forEach(e=>{
+    const card=document.getElementById(e.id), st=card.querySelector("[data-status]");
+    const live = now>=e.s && now<e.e, past = now>=e.e;
+    card.classList.toggle("past",past);
+    st.className="status"; st.textContent="";
+    if(live){ st.textContent="Happening now"; st.classList.add("on","now"); current=current||e; }
+    else if(!past && !next){ next=e; }
+  });
+  if(next && !current){ const st=document.getElementById(next.id).querySelector("[data-status]"); st.textContent="Up next"; st.classList.add("on"); }
+  const show=current||next;
+  if(show){
+    upnext.hidden=false; upnext.style.setProperty("--c",show.c); upnext.dataset.id=show.id;
+    upnext.innerHTML=`<span><span class="lbl">${current?"Happening now":"Up next"}</span><span class="ev">${esc(show.rite)}, ${dayOf(show.day).short} at ${fmtTime(show.start)}</span></span><span class="rel">${current?"Now":relTime(show.s-now)}</span>`;
+    upnext.setAttribute("aria-label",`${current?"Happening now":"Up next"}: ${show.rite}. Show it`);
+  } else upnext.hidden=true;
+}
+upnext.addEventListener("click",()=>goTo(upnext.dataset.id));
+tick(); setInterval(tick,1000);
+
+/* open a card from the URL, e.g. #haldi */
+if(location.hash && EVENTS.some(e=>"#"+e.id===location.hash)) setTimeout(()=>goTo(location.hash.slice(1)),300);
+</script>
+</body>
+</html>
