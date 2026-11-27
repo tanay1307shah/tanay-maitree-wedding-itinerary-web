@@ -367,7 +367,7 @@ const EVENTS = [
 
   { id:"shubh-arambh", day:"jan-28", rite:"Grahshanti & Mameru", title:"Shubh Arambh",
     deva:"ग्रहशांति", art:"havan", aw:110, c:"#70060f", p:"#ecd2c4",
-    start:"06:00", end:"13:00", after:"lunch at 11:30 AM", venue:"fern",
+    start:"06:00", end:"13:00", after:"lunch at 11:30 AM", venue:"fern", hall:"Magnolia Banquet",
     tagline:"Kicking off forever with blessings, traditions and a whole lot of love!",
     schedule:[["6:00 AM","Grahshanti"],["10:00 AM","Mameru ni Mithas"],["11:30 AM","Lunch"]] },
 
@@ -423,7 +423,8 @@ DAYS.forEach(day=>{
   nav.insertAdjacentHTML("beforeend",`<li><a href="#${day.id}">${day.short}<small>${esc(day.tag)}</small></a></li>`);
   const evs = EVENTS.filter(e=>e.day===day.id);
   const cards = evs.map(e=>{
-    const cal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.rite+" – Tanay & Maitree")}&dates=${gcal(e.s)}/${gcal(e.e)}&details=${encodeURIComponent(e.tagline)}&location=${encodeURIComponent(e.v.address)}`;
+    const where = e.hall ? `${e.hall}, ${e.v.address}` : e.v.address;
+    const cal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(e.rite+" – Tanay & Maitree")}&dates=${gcal(e.s)}/${gcal(e.e)}&details=${encodeURIComponent(e.tagline)}&location=${encodeURIComponent(where)}`;
     const timed = e.schedule.filter(r=>r[0]);
     const sched = e.schedule.map(([t,l])=>`<li><time>${t||"&nbsp;"}</time><span>${esc(l)}</span></li>`).join("");
     const short = day.weekday.split(",")[0].slice(0,3)+", "+day.short;
@@ -437,7 +438,7 @@ DAYS.forEach(day=>{
           <p class="time">${fmtTime(e.start)}${e.after?`, <span class="after">${esc(e.after)}</span>`:""}</p>
           <span class="status" data-status></span>
           ${timed.length>1?`<ul class="schedule">${sched}</ul>`:""}
-          <p class="address">${icon.pin}<span>${esc(e.v.address)}</span></p>
+          <p class="address">${icon.pin}<span>${esc(where)}</span></p>
           <div class="actions">
             <a class="btn solid" href="${e.v.map}" target="_blank" rel="noopener">${icon.pin}Directions</a>
             <a class="btn" href="${cal}" target="_blank" rel="noopener">${icon.cal}Add to calendar</a>
@@ -478,7 +479,7 @@ document.getElementById("venue-list").innerHTML = Object.entries(VENUES).map(([k
   const evs=EVENTS.filter(e=>e.venue===k);
   return `<div class="venue-card stamp-wrap" style="--c:${v.c};--p:${v.p}"><div class="stamp"><div class="paper">
     <h3>${esc(v.name)}</h3><p class="city">${esc(v.city)}</p>
-    <ul>${evs.map(e=>`<li><a href="#${e.id}" data-open="${e.id}">${esc(e.rite)}</a> <span>${dayOf(e.day).short}, ${fmtTime(e.start)}</span></li>`).join("")}</ul>
+    <ul>${evs.map(e=>`<li><a href="#${e.id}" data-open="${e.id}">${esc(e.rite)}</a>${e.hall?` <i>in ${esc(e.hall)}</i>`:""} <span>${dayOf(e.day).short}, ${fmtTime(e.start)}</span></li>`).join("")}</ul>
     <div><a class="btn solid" href="${v.map}" target="_blank" rel="noopener">${icon.pin}Directions</a></div>
   </div></div></div>`;
 }).join("");
