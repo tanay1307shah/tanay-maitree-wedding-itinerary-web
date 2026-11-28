@@ -192,6 +192,56 @@ main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
 .rsvp-status.err{color:#a01818}
 .rsvp-card .ministamp img{height:auto;width:100%;margin:10px 0 6px}
 
+
+/* ---------- RSVP stamp button (hero) ---------- */
+.rsvp-stamp{position:relative;display:block;width:138px;margin:20px auto 2px;text-decoration:none;color:var(--maroon);
+  transform:rotate(-4deg);transition:transform .25s ease;-webkit-tap-highlight-color:transparent}
+.rsvp-stamp .stamp{--r:5px;display:block;background:var(--maroon)}
+.rsvp-stamp .paper{display:flex;flex-direction:column;align-items:center;padding:10px 6px 6px;background-color:#faf4ee}
+.rs-small{font-style:italic;font-size:.92rem;line-height:1.1}
+.rs-big{font-family:var(--script);font-size:2.6rem;line-height:1.05;margin-top:2px}
+.rs-deva{font-family:var(--deva);font-size:.9rem;line-height:1.4;opacity:.8}
+.rsvp-stamp .seal{position:absolute;width:70px;aspect-ratio:242/245;right:-58px;top:-26px;left:auto;background:var(--maroon);opacity:.7;
+  transform:rotate(18deg);mix-blend-mode:multiply;pointer-events:none;z-index:3;
+  -webkit-mask:url(assets/seal.webp) center/contain no-repeat;mask:url(assets/seal.webp) center/contain no-repeat}
+.rsvp-stamp:hover{transform:rotate(-1deg) translateY(-3px)}
+.rsvp-stamp:active{transform:rotate(-1deg) scale(.97)}
+.rsvp-stamp:focus-visible{outline:2px solid var(--maroon);outline-offset:6px;border-radius:4px}
+
+/* ---------- RSVP sheet ---------- */
+.sheet{position:fixed;inset:0;z-index:45;overflow-y:auto;overscroll-behavior:contain;background:inherit;
+  transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sheet.open{transform:none}
+.sheet-bar{position:sticky;top:0;z-index:6;padding:12px 14px 16px;background:linear-gradient(var(--blush) 70%,rgba(251,237,227,0))}
+.sheet-bar .btn{background:rgba(255,255,255,.75)}
+.sheet-head{text-align:center;color:var(--maroon);padding:0 16px}
+.sheet-mono{width:96px;margin:0 auto 2px}
+.sheet-head .when{margin:2px 0 0;font-size:1.05rem}
+.sheet .rsvp-wrap{padding-top:18px}
+.sheet .event.rsvp-card{transform:translateY(60px) rotate(-3deg);opacity:0;transition:transform .6s .12s cubic-bezier(.2,.8,.2,1),opacity .4s .12s}
+.sheet.open .event.rsvp-card{transform:rotate(-.4deg);opacity:1}
+.sheet-contacts{max-width:620px;margin:6px auto 0;padding:0 20px 48px;text-align:center;font-size:1.02rem}
+.sheet-contacts a{color:var(--maroon);font-weight:700;font-variant-numeric:lining-nums;white-space:nowrap}
+
+/* ---------- Toast, footer and "Up next" bar ---------- */
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff3ea;padding:8px 16px;border-radius:999px;font-size:1rem;transition:.25s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;padding:10px 16px 130px;color:var(--maroon)}
+footer .petals{width:110px;margin:0 auto 6px;opacity:.9}
+footer p{margin:0;font-weight:600;font-size:1.15rem}
+footer .heart{width:34px;margin:10px auto 0}
+.upnext{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;width:min(520px,calc(100% - 24px));
+  display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;
+  background:var(--c,var(--maroon));color:#fff6ef;box-shadow:0 10px 30px rgba(60,10,15,.3);cursor:pointer;border:0;font-family:inherit;text-align:left;
+  transition:background .4s}
+.upnext[hidden]{display:none}
+.upnext .lbl{font-size:.9rem;font-style:italic;opacity:.9;display:block;line-height:1.2}
+.upnext .ev{font-weight:700;font-size:1.08rem;display:block;line-height:1.25}
+.upnext .rel{margin-left:auto;font-weight:700;font-size:.95rem;background:rgba(255,255,255,.18);padding:6px 10px;border-radius:12px;white-space:nowrap;font-variant-numeric:lining-nums}
+@media (prefers-reduced-motion:reduce){
+  .sheet,.sheet .event.rsvp-card,.rsvp-stamp{transition:none}
+}
+
 /* ---------- Venues & contact ---------- */
 .section{max-width:760px;margin:0 auto;padding:30px 16px}
 .section h2{font-family:var(--script);font-weight:400;font-size:3rem;line-height:1;color:var(--maroon);text-align:center;margin:0 0 6px}
@@ -263,6 +313,14 @@ main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
       <div><b data-u="s">--</b><span>seconds</span></div>
     </div>
     <p class="countdown-label" id="countdown-label">until the hastmelap</p>
+    <a class="rsvp-stamp" href="#rsvp" aria-label="RSVP: reply to the invitation">
+      <span class="stamp-wrap"><span class="stamp"><span class="paper">
+        <span class="rs-small">Kindly reply</span>
+        <span class="rs-big">RSVP</span>
+        <span class="rs-deva" aria-hidden="true">आमंत्रण</span>
+      </span></span></span>
+      <span class="seal" aria-hidden="true"></span>
+    </a>
     <img class="palace" src="assets/palace.webp" alt="Illustration of Laxmi Vilas Palace, Vadodara">
   </div></div></div>
 </header>
@@ -273,7 +331,41 @@ main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
 
 <main id="days"></main>
 
-<section class="rsvp-wrap" id="rsvp" aria-labelledby="rsvp-h">
+<section class="section" id="venues" aria-labelledby="venues-h">
+  <h2 id="venues-h">The venues</h2>
+  <p class="lede">Tap an event to jump to it, or open directions.</p>
+  <div class="venues" id="venue-list"></div>
+</section>
+
+<section class="section contact" aria-labelledby="contact-h">
+  <div class="stamp-wrap"><div class="stamp" style="--c:var(--maroon)"><div class="paper" style="--p:#e5d5d0">
+    <h2 id="contact-h" style="font-size:1.25rem;font-family:var(--serif);font-weight:700;margin:0">RSVP, hospitality and questions</h2>
+    <div id="contacts"></div>
+  </div></div></div>
+</section>
+
+<footer>
+  <img class="petals" src="assets/petals.webp" alt="">
+  <p>We can't wait to celebrate with you.</p>
+  <img class="heart" src="assets/heart.webp" alt="">
+  <p style="margin-top:14px"><button class="btn" id="share" style="--c:var(--maroon)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+    Copy link to this itinerary</button></p>
+</footer>
+
+<button class="upnext" id="upnext" hidden></button>
+<div class="sheet" id="rsvp" role="dialog" aria-modal="true" aria-labelledby="rsvp-h" hidden>
+  <div class="sheet-bar">
+    <button class="btn" type="button" id="rsvp-close" style="--c:var(--maroon)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      Back to itinerary</button>
+  </div>
+  <header class="sheet-head">
+    <img class="sheet-mono" src="assets/monogram.webp" alt="Tanay and Maitree monogram">
+    <p class="hashtag">#ForeverTaRee</p>
+    <p class="when">Tanay &amp; Maitree, 27–28 January 2027</p>
+  </header>
+<section class="rsvp-wrap">
   <article class="event rsvp-card" style="--c:#70060f;--p:#f1e2d9">
     <div class="postcard">
       <div class="msg">
@@ -317,30 +409,8 @@ main{max-width:820px;margin:0 auto;padding:8px 16px 40px}
     </div>
   </article>
 </section>
-
-<section class="section" id="venues" aria-labelledby="venues-h">
-  <h2 id="venues-h">The venues</h2>
-  <p class="lede">Tap an event to jump to it, or open directions.</p>
-  <div class="venues" id="venue-list"></div>
-</section>
-
-<section class="section contact" aria-labelledby="contact-h">
-  <div class="stamp-wrap"><div class="stamp" style="--c:var(--maroon)"><div class="paper" style="--p:#e5d5d0">
-    <h2 id="contact-h" style="font-size:1.25rem;font-family:var(--serif);font-weight:700;margin:0">RSVP, hospitality and questions</h2>
-    <div id="contacts"></div>
-  </div></div></div>
-</section>
-
-<footer>
-  <img class="petals" src="assets/petals.webp" alt="">
-  <p>We can't wait to celebrate with you.</p>
-  <img class="heart" src="assets/heart.webp" alt="">
-  <p style="margin-top:14px"><button class="btn" id="share" style="--c:var(--maroon)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
-    Copy link to this itinerary</button></p>
-</footer>
-
-<button class="upnext" id="upnext" hidden></button>
+  <p class="sheet-contacts" id="sheet-contacts"></p>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -489,7 +559,7 @@ const links=[...nav.querySelectorAll("a")];
 const io=new IntersectionObserver(entries=>{
   entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(a=>a.setAttribute("aria-current", a.getAttribute("href")==="#"+en.target.id)); } });
 },{rootMargin:"-45% 0px -50% 0px"});
-document.querySelectorAll(".day, #rsvp").forEach(s=>io.observe(s));
+document.querySelectorAll(".day").forEach(s=>io.observe(s));
 
 /* ---------- Venues ---------- */
 document.getElementById("venue-list").innerHTML = Object.entries(VENUES).map(([k,v])=>{
@@ -535,7 +605,7 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbx8H-ZqzUMHfuwQJ3k0iJZ
     }).catch(err=>{ loading=null; setStatus(reachErr,"err"); throw err; });
     return loading;
   }
-  new IntersectionObserver((en,o)=>{ if(en[0].isIntersecting){ loadList().catch(()=>{}); o.disconnect(); } },{rootMargin:"400px"}).observe(form);
+  window.rsvpPrefetch=()=>loadList().catch(()=>{});
 
   function render(){
     list.innerHTML="";
@@ -673,6 +743,47 @@ function tick(){
 }
 upnext.addEventListener("click",()=>goTo(upnext.dataset.id));
 tick(); setInterval(tick,1000);
+
+/* ---------- RSVP sheet: opens over the itinerary at #rsvp ---------- */
+(function(){
+  const sheet=document.getElementById("rsvp"), closeBtn=document.getElementById("rsvp-close");
+  const others=[...document.body.children].filter(el=>el!==sheet && el.tagName!=="SCRIPT" && el.id!=="toast");
+  let lastFocus=null, pushed=false, hideT;
+  function open(){
+    if(sheet.classList.contains("open")) return;
+    clearTimeout(hideT); lastFocus=document.activeElement;
+    sheet.hidden=false; sheet.scrollTop=0;
+    document.documentElement.style.overflow="hidden";
+    others.forEach(el=>el.inert=true);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add("open")));
+    window.rsvpPrefetch && rsvpPrefetch();
+    setTimeout(()=>{ const i=document.getElementById("rsvp-name"); (i.disabled?closeBtn:i).focus({preventScroll:true}); }, reduce?0:520);
+  }
+  function close(){
+    if(sheet.hidden) return;
+    sheet.classList.remove("open");
+    document.documentElement.style.overflow="";
+    others.forEach(el=>el.inert=false);
+    hideT=setTimeout(()=>{ sheet.hidden=true; }, reduce?0:500);
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+  document.addEventListener("click",ev=>{
+    const a=ev.target.closest('a[href="#rsvp"]'); if(!a) return;
+    ev.preventDefault();
+    if(location.hash!=="#rsvp"){ history.pushState({rsvp:1},"","#rsvp"); pushed=true; }
+    open();
+  });
+  closeBtn.addEventListener("click",()=>{
+    if(pushed){ pushed=false; history.back(); }
+    else { history.replaceState(null,"",location.pathname+location.search); close(); }
+  });
+  const sync=()=>{ if(location.hash==="#rsvp") open(); else { pushed=false; close(); } };
+  addEventListener("popstate",sync); addEventListener("hashchange",sync);
+  sheet.addEventListener("keydown",ev=>{ if(ev.key==="Escape") closeBtn.click(); });
+  document.getElementById("sheet-contacts").innerHTML = "Questions? Call " + CONTACTS.map(c=>
+    `${esc(c.name)} on <a href="tel:${c.phones[0].replace(/[^\d+]/g,"")}">${esc(c.phones[0])}</a>`).join(" or ") + ".";
+  if(location.hash==="#rsvp") open();
+})();
 
 /* open a card from the URL, e.g. #haldi */
 if(location.hash && EVENTS.some(e=>"#"+e.id===location.hash)) setTimeout(()=>goTo(location.hash.slice(1)),300);
