@@ -9,13 +9,14 @@
  *
  * The website can only:
  *   - list the display names (and their IDs), so guests can find themselves
- *   - read one household's invite type, seats and current reply
- *   - save one household's reply (count + phone)
+ *   - read one household's seats and current reply
+ *   - save one household's reply (count, events and phone)
  * It never sends phone numbers back to the browser.
  */
 
 const SHEET_NAME = 'Guests';
-const COL = { id: 1, name: 2, type: 3, seats: 4, response: 5, attending: 6, phone: 7, when: 8, updates: 9 };
+const COL = { id: 1, name: 2, seats: 3, response: 4, attending: 5, events: 6, phone: 7, when: 8, updates: 9 };
+const EVENT_CHOICES = ['All events', 'Haldi & Sangeet', 'Wedding'];
 const LAST_COL = 9;
 
 function doGet(e) {
@@ -99,10 +100,10 @@ function getGuest_(id) {
     ok: true,
     id: id,
     name: String(row[COL.name - 1]),
-    type: String(row[COL.type - 1] || 'All events'),
     seats: Math.max(1, parseInt(row[COL.seats - 1], 10) || 1),
     response: String(row[COL.response - 1] || ''),
     attending: row[COL.attending - 1] === '' ? null : Number(row[COL.attending - 1]),
+    events: String(row[COL.events - 1] || ''),
     respondedOn: when instanceof Date
       ? Utilities.formatDate(when, 'Asia/Kolkata', 'd MMM yyyy')
       : ''
@@ -120,6 +121,12 @@ function saveReply_(data) {
     return { ok: false, error: 'Please choose between 0 and ' + seats + ' guests.' };
   }
 
+  let events = String(data.events || '').trim();
+  if (count > 0 && EVENT_CHOICES.indexOf(events) === -1) {
+    return { ok: false, error: 'Please choose which celebrations you will attend.' };
+  }
+  if (count === 0) events = '';
+
   const digits = String(data.phone || '').replace(/[^\d+]/g, '');
   const bare = digits.replace(/\D/g, '');
   if (bare.length < 10 || bare.length > 15) {
@@ -131,15 +138,16 @@ function saveReply_(data) {
   const updates = (parseInt(f.row[COL.updates - 1], 10) || 0) + (hadReply ? 1 : 0);
 
   sh.getRange(r, COL.phone).setNumberFormat('@');
-  sh.getRange(r, COL.response, 1, 5).setValues([[
+  sh.getRange(r, COL.response, 1, 6).setValues([[
     count > 0 ? 'Attending' : 'Not attending',
     count,
+    events,
     digits,
     new Date(),
     updates
   ]]);
 
-  return { ok: true, name: String(f.row[COL.name - 1]), count: count, updated: hadReply };
+  return { ok: true, name: String(f.row[COL.name - 1]), count: count, events: events, updated: hadReply };
 }
 
 function json(obj) {

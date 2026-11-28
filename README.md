@@ -42,12 +42,12 @@ The wedding itinerary website for 27–28 January 2027, Vadodara, with an RSVP f
 ## 3. Test before sharing
 
 1. Open the site on your phone and go to the RSVP section.
-2. Type part of a sample name, such as "Mehta". Pick it from the list, choose a number, enter a phone number and press **Send RSVP**.
-3. Check that the sheet's Guests tab now shows the reply, phone number and time.
-4. Delete the three sample rows. Then add your real guests: fill in Display name, Invite type and Seats invited, and leave the other columns blank.
+2. Type part of a guest's name and pick it from the list. Choose a number and which celebrations, enter a phone number and press **Send RSVP**.
+3. Check that the sheet's Guests tab now shows the reply, events, phone number and time.
+4. Add your real guests: fill in Display name and Seats invited, and leave the other columns blank. Use first names for couples, e.g. "Sanjiv and Parul", and full names for singles, e.g. "Tanay Shah".
 
 ## Notes
 
 - **Guest list changes:** edit the sheet at any time and the website picks up the changes. No redeploy is needed.
 - **Who can see what:** anyone with the website link can search the display names. Phone numbers, seat counts and replies are never shown as a list; a guest only sees their own household's details after picking their name.
-- **Wedding only:** this covers the Baarat and Hastmelap on 28 January. To change the wording, edit `INVITE_TEXT` in `index.html`.
+- **Event choices:** everyone is invited to everything. Guests choose All events (the default), Haldi & Sangeet (27 January) or Wedding (Baarat and Hastmelap, 28 January). Their choice goes in the Events column, and the Summary tab totals guests for each day.
