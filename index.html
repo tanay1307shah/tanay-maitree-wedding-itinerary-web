@@ -425,7 +425,7 @@ const VENUES = {
 };
 
 const DAYS = [
-  { id:"jan-27", date:"2027-01-27", num:"27", weekday:"Wednesday, January", place:"Vadodara", short:"27 Jan", tag:"Haldi & Sangeet" },
+  { id:"jan-27", date:"2027-01-27", num:"27", weekday:"Wednesday, January", place:"Vadodara", short:"27 Jan", tag:"Pithi & Sangeet" },
   { id:"jan-28", date:"2027-01-28", num:"28", weekday:"Thursday, January", place:"Vadodara", short:"28 Jan", tag:"Wedding" },
 ];
 
@@ -436,11 +436,11 @@ const EVENTS = [
     tagline:"A little puja, a lot of blessings, and the countdown to forever officially begins!",
     schedule:[["7:00 AM","Mandap Muhurat puja and prayers"]] },
 
-  { id:"haldi", day:"jan-27", rite:"Haldi", title:"The Sunshine Hour",
+  { id:"haldi", day:"jan-27", rite:"Pithi", title:"The Sunshine Hour",
     deva:"पीठी", art:"umbrella", aw:116, c:"#b7410e", p:"#efe3d3",
     start:"10:00", end:"14:00", after:"followed by lunch", venue:"palm",
     tagline:"A splash of haldi, a riot of colours, and a whole lot of shor-sharaba!",
-    schedule:[["10:00 AM","Haldi"],["","Followed by lunch"]] },
+    schedule:[["10:00 AM","Pithi"],["","Followed by lunch"]] },
 
   { id:"sangeet", day:"jan-27", rite:"Sangeet", title:"It's the time to Disco",
     deva:"संगीत", art:"gramophone", aw:88, c:"#4f7ab4", p:"#d6dee9",
@@ -662,9 +662,11 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbx8H-ZqzUMHfuwQJ3k0iJZ
     }catch{ setStatus(reachErr,"err"); }
   }
 
-  /* The sheet stores "Haldi & Sangeet"; guests see "Pithi & Sangeet". */
+  /* The form sends "Haldi & Sangeet", which every version of the script accepts;
+     the updated script saves it as "Pithi & Sangeet". Guests always see Pithi. */
   const showEvents=v=>v==="Haldi & Sangeet"?"Pithi & Sangeet":v;
-  function setEvents(v){ const r=eventsBox.querySelector(`input[value="${v}"]`)||eventsBox.querySelector("input"); r.checked=true; }
+  function setEvents(v){ if(v==="Pithi & Sangeet") v="Haldi & Sangeet";
+    const r=eventsBox.querySelector(`input[value="${v}"]`)||eventsBox.querySelector("input"); r.checked=true; }
   function syncEvents(){ eventsBox.hidden = countSel.value==="0"; }
   countSel.addEventListener("change",syncEvents);
 

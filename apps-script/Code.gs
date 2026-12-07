@@ -16,7 +16,7 @@
 
 const SHEET_NAME = 'Guests';
 const COL = { id: 1, name: 2, seats: 3, response: 4, attending: 5, events: 6, phone: 7, when: 8, updates: 9 };
-const EVENT_CHOICES = ['All events', 'Haldi & Sangeet', 'Wedding'];
+const EVENT_CHOICES = ['All events', 'Pithi & Sangeet', 'Wedding'];
 const LAST_COL = 9;
 
 function doGet(e) {
@@ -122,6 +122,7 @@ function saveReply_(data) {
   }
 
   let events = String(data.events || '').trim();
+  if (events === 'Haldi & Sangeet') events = 'Pithi & Sangeet'; // older wording from the website
   if (count > 0 && EVENT_CHOICES.indexOf(events) === -1) {
     return { ok: false, error: 'Please choose which celebrations you will attend.' };
   }

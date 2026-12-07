@@ -50,4 +50,4 @@ The wedding itinerary website for 27–28 January 2027, Vadodara, with an RSVP f
 
 - **Guest list changes:** edit the sheet at any time and the website picks up the changes. No redeploy is needed.
 - **Who can see what:** anyone with the website link can search the display names. Phone numbers, seat counts and replies are never shown as a list; a guest only sees their own household's details after picking their name.
-- **Event choices:** everyone is invited to everything. Guests choose All events (the default), Haldi & Sangeet (27 January) or Wedding (Baarat and Hastmelap, 28 January). Their choice goes in the Events column, and the Summary tab totals guests for each day.
+- **Event choices:** everyone is invited to everything. Guests choose All events (the default), Pithi & Sangeet (27 January) or Wedding (Baarat and Hastmelap, 28 January). Their choice goes in the Events column, and the Summary tab totals guests for each day.
