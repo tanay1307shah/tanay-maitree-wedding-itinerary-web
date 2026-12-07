@@ -452,7 +452,7 @@ const EVENTS = [
     deva:"ग्रहशांति", art:"havan", aw:110, c:"#70060f", p:"#ecd2c4",
     start:"06:00", end:"13:00", venue:"fern", hall:"Magnolia Banquet",
     tagline:"Kicking off forever with blessings, traditions and a whole lot of love!",
-    list:true, schedule:[["6:00 AM","Grahshanti"],["10:00 AM","Mameru ni Mithas","followed by lunch"]] },
+    list:true, schedule:[["6:00 AM","Grahshanti"],["10:00 AM","Mameru ni Mithas"],["","Followed by lunch"]] },
 
   { id:"baarat", day:"jan-28", rite:"Baarat", title:"Baarat",
     deva:"बारात", art:"elephant", aw:92, c:"#8a2c3c", p:"#ead7d3",
@@ -520,7 +520,9 @@ DAYS.forEach(day=>{
           <span class="watermark" aria-hidden="true">${e.deva}</span>
           <h3 class="title">${esc(e.title)}</h3>
           ${e.list
-            ? `<ul class="times">${e.schedule.map(([t,l,a])=>`<li>${t}, ${esc(l)}${a?`, <span class="after">${esc(a)}</span>`:""}</li>`).join("")}</ul>`
+            ? `<ul class="times">${e.schedule.map(([t,l,a])=>t
+              ? `<li>${t}, ${esc(l)}${a?`, <span class="after">${esc(a)}</span>`:""}</li>`
+              : `<li><span class="after">${esc(l)}</span></li>`).join("")}</ul>`
             : `<p class="time">${fmtTime(e.start)}${e.after?`, <span class="after">${esc(e.after)}</span>`:""}</p>`}
           <span class="status" data-status></span>
           <p class="address">${icon.pin}<span>${esc(where)}</span></p>
