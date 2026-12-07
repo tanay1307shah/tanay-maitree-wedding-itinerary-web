@@ -385,7 +385,7 @@ footer .heart{width:34px;margin:10px auto 0}
             <fieldset class="choices" id="rsvp-events">
               <legend>Which celebrations will you join?</legend>
               <label class="choice"><input type="radio" name="events" value="All events" checked><span><b>All events</b><small>Every celebration on 27 and 28 January</small></span></label>
-              <label class="choice"><input type="radio" name="events" value="Haldi & Sangeet"><span><b>Haldi &amp; Sangeet</b><small>Wednesday, 27 January</small></span></label>
+              <label class="choice"><input type="radio" name="events" value="Haldi & Sangeet"><span><b>Pithi &amp; Sangeet</b><small>Wednesday, 27 January</small></span></label>
               <label class="choice"><input type="radio" name="events" value="Wedding"><span><b>Wedding</b><small>Baarat and Hastmelap, Thursday, 28 January</small></span></label>
             </fieldset>
             <label for="rsvp-phone">Phone number</label>
@@ -656,12 +656,14 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbx8H-ZqzUMHfuwQJ3k0iJZ
       setEvents(d.events||"All events"); syncEvents();
       if(d.response){
         prev.hidden=false;
-        prev.textContent=`You replied${d.respondedOn?" on "+d.respondedOn:""}: ${d.attending>0?`${d.attending} attending${d.events?", "+d.events:""}`:"not attending"}. You can change it below.`;
+        prev.textContent=`You replied${d.respondedOn?" on "+d.respondedOn:""}: ${d.attending>0?`${d.attending} attending${d.events?", "+showEvents(d.events):""}`:"not attending"}. You can change it below.`;
       } else prev.hidden=true;
       step2.hidden=false; setStatus(""); countSel.focus();
     }catch{ setStatus(reachErr,"err"); }
   }
 
+  /* The sheet stores "Haldi & Sangeet"; guests see "Pithi & Sangeet". */
+  const showEvents=v=>v==="Haldi & Sangeet"?"Pithi & Sangeet":v;
   function setEvents(v){ const r=eventsBox.querySelector(`input[value="${v}"]`)||eventsBox.querySelector("input"); r.checked=true; }
   function syncEvents(){ eventsBox.hidden = countSel.value==="0"; }
   countSel.addEventListener("change",syncEvents);
@@ -679,7 +681,7 @@ const RSVP_URL = "https://script.google.com/macros/s/AKfycbx8H-ZqzUMHfuwQJ3k0iJZ
       if(!d.ok){ setStatus(d.error,"err"); return; }
       chosen.response=count>0?"Attending":"Not attending"; chosen.attending=count; chosen.events=events;
       setStatus(count>0
-        ? `Thank you! We've saved ${count} ${count===1?"seat":"seats"} for ${d.name} (${events}).${d.updated?" Your reply has been updated.":""}`
+        ? `Thank you! We've saved ${count} ${count===1?"seat":"seats"} for ${d.name} (${showEvents(events)}).${d.updated?" Your reply has been updated.":""}`
         : `Thank you for letting us know, ${d.name}. You'll be missed!`, "ok");
     }catch{ setStatus("Your reply wasn't sent. Check your connection and try again.","err"); }
     finally{ submit.disabled=false; submit.textContent="Send RSVP"; }
