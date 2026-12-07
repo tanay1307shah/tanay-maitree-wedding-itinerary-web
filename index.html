@@ -567,7 +567,7 @@ document.getElementById("venue-list").innerHTML = Object.entries(VENUES).map(([k
   return `<div class="venue-card stamp-wrap" style="--c:${v.c};--p:${v.p}"><div class="stamp"><div class="paper">
     <h3>${esc(v.name)}</h3><p class="city">${esc(v.city)}</p>
     <ul>${evs.flatMap(e=>(e.list ? e.schedule.filter(r=>r[0]).map(([t,l])=>[l,t]) : [[e.rite,fmtTime(e.start)]])
-      .map(([name,time])=>`<li><a href="#${e.id}" data-open="${e.id}">${esc(name)}</a>${e.hall?` <i>in ${esc(e.hall)}</i>`:""} <span>${dayOf(e.day).short}, ${time}</span></li>`)).join("")}</ul>
+      .map(([name,time])=>`<li><a href="#${e.id}" data-open="${e.id}">${esc(name)}</a> <span>${dayOf(e.day).short}, ${time}</span></li>`)).join("")}</ul>
     <div><a class="btn solid" href="${v.map}" target="_blank" rel="noopener">${icon.pin}Directions</a></div>
   </div></div></div>`;
 }).join("");
